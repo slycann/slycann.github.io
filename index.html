@@ -40,234 +40,244 @@
   }
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+html { overflow-y: scroll; }
+body { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg); color: var(--fg);
   font-family: var(--body); font-size: 17px; line-height: 1.6;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0 4rem;
+  padding-block: 0;
 }
 .wrap { max-width: 1040px; margin: 0 auto; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
-.label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
-header.hero { padding-block: 4.5rem 3rem; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 2rem; }
-.photo { display: block; width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background: var(--surface); }
-.hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
-.hero .role { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.25; margin-top: 1rem; max-width: 30ch; }
+header.hero { padding-block: 3rem 2.25rem; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.photo { display: block; width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); background: var(--surface); }
+.hero h1 { font-size: clamp(2.8rem, 7vw, 4.8rem); line-height: .95; font-weight: 700; letter-spacing: -.02em; }
+.hero .role { font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 2.7vw, 1.8rem); line-height: 1.2; margin: .9rem 0 0; text-wrap: balance; }
 .hero .role em { font-style: normal; color: var(--accent); }
-.hero p.lede { max-width: 62ch; color: var(--muted); margin: 1.25rem 0 0; }
-.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; font-size: 15px; }
-.links .email { font-family: var(--mono); font-size: 14px; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.1rem; font-size: 16px; }
+.links .email { font-family: var(--mono); font-size: 15px; }
 
-.open { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.pill { font-size: 14px; padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--rule); }
+/* Seven points, and the panel each one opens */
+.bleed { margin-inline: calc(50% - 50vw); padding-inline: max(16px, calc(50vw - 520px)); }
+.tabs { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-top: .5rem; }
+.tablist { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.tab { display: block; padding: .8rem .75rem .9rem; border-radius: 10px 10px 0 0; text-decoration: none; color: var(--fg); border-top: 3px solid transparent; }
+.tab b { display: block; font-family: var(--display); font-size: 1.15rem; line-height: 1.2; white-space: nowrap; }
+.tab span { display: block; font-size: 13.5px; line-height: 1.3; color: var(--muted); margin-top: .2rem; }
+.tab:hover b { color: var(--accent); }
+.tab[aria-selected="true"] { background: var(--surface); border-top-color: var(--accent); }
+.tab[aria-selected="true"] b { color: var(--accent); }
+.tab:focus-visible { outline-offset: -3px; }
+.panels { background: var(--surface); }
+.panel { padding-block: 3rem 2.5rem; }
+.js .panel { min-height: calc(100vh - 90px); }
+.panel[hidden] { display: none; }
+.panel:focus { outline: none; }
+.panel h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.02em; max-width: 20ch; }
+.panel h3 { font-size: 1.3rem; line-height: 1.2; }
+.lead { font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.45; margin: 1rem 0 0; max-width: 46ch; }
+.block { margin-top: 2.5rem; }
+.go { display: inline-block; margin-top: 2.5rem; font-weight: 600; }
 
-section { padding-block: 3rem; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 2rem; }
-section > .side { padding-top: .35rem; }
-section h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.1; margin-bottom: 1.25rem; letter-spacing: -.01em; }
+.scale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 1.5rem; margin-top: 2.25rem; }
+.scale b { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(2.1rem, 5.4vw, 3.4rem); line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -.02em; }
+.scale span { display: block; font-size: 16px; margin-top: .35rem; line-height: 1.35; }
 
-.scale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-.scale div { min-width: 0; }
-.scale b { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent); }
-.scale span { display: block; font-size: 14px; color: var(--muted); margin-top: .5rem; line-height: 1.4; }
+details { border-bottom: 1px solid var(--rule); }
+details:first-of-type { border-top: 1px solid var(--rule); }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 0 1rem; align-items: center; padding-block: 1rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--display); font-size: 1.8rem; line-height: 1; color: var(--accent); text-align: center; }
+details[open] > summary::after { content: "\2212"; }
+summary:hover h3 { color: var(--accent); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+summary p { margin: .2rem 0 0; color: var(--muted); }
+.more { padding-bottom: 1.4rem; max-width: 66ch; }
+ul.plain { margin: 0; padding-left: 1.1rem; max-width: 66ch; }
+ul.plain li + li { margin-top: .35rem; }
 
-.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
-.work article { min-width: 0; }
-.work article.wide { grid-column: 1 / -1; }
-.work h3 { font-size: 1.25rem; line-height: 1.25; margin: .35rem 0 .5rem; }
-.work p { margin: 0; color: var(--fg); }
-.work ul { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 15px; }
-.work li + li { margin-top: .25rem; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.25rem; }
+.card { display: block; background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 1.25rem; color: var(--fg); text-decoration: none; }
+.card p { margin: .4rem 0 0; color: var(--muted); }
+a.card:hover { border-color: var(--accent); }
+a.card h3 { color: var(--accent); }
 
-.thread { font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.4; max-width: 46ch; margin: 0; }
+ol.path { list-style: none; margin: 2.25rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
+ol.path li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1.1rem; border-bottom: 1px solid var(--rule); align-items: baseline; }
+ol.path p { margin: 0; max-width: 60ch; }
+ol.path p b { font-weight: 600; }
 
-ol.path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-ol.path li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1.25rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
-ol.path li:last-child { border-bottom: 0; }
-ol.path .org { font-weight: 600; }
-ol.path .what { color: var(--muted); font-size: 15px; margin-top: .15rem; }
-ol.path li.now .label { color: var(--accent); }
+ul.big { list-style: none; margin: 2.25rem 0 0; padding: 0; }
+ul.big li { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.08; letter-spacing: -.02em; }
+ul.big li:nth-child(odd) { color: var(--accent); }
 
-.ask p { max-width: 62ch; margin: 0 0 1rem; }
-.ask .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-.ask .grid div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem; min-width: 0; }
-.ask .grid b { display: block; font-family: var(--display); font-size: 1.05rem; margin-bottom: .25rem; }
-.ask .grid span { font-size: 15px; color: var(--muted); }
-
-.lead p { max-width: 62ch; margin: 0 0 .9rem; }
-
-footer { border-top: 1px solid var(--rule); padding-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: baseline; }
-footer h2 { font-size: 1.6rem; }
+.pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.pill { padding: 5px 14px; border-radius: 999px; background: var(--bg); border: 1px solid var(--rule); }
+.button { display: inline-block; margin-top: 2rem; padding: .8rem 1.5rem; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
 
 @media (max-width: 760px) {
-  header.hero, section { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  header.hero { padding-block: 2.5rem 2rem; }
-  .photo { width: 112px; height: 112px; }
-  .scale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work, .ask .grid { grid-template-columns: minmax(0, 1fr); }
-  ol.path li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  header.hero { grid-template-columns: 96px minmax(0, 1fr); gap: 1.1rem; padding-block: 1.5rem 1.25rem; align-items: start; }
+  .photo { width: 96px; height: 96px; border-width: 3px; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero .role { margin-top: .5rem; font-size: 1.2rem; }
+  .links { grid-column: 1 / -1; }
+  .tabs { padding-inline: 0; }
+  .tablist { display: flex; overflow-x: auto; scrollbar-width: none; padding-inline: 16px; }
+  .tablist::-webkit-scrollbar { display: none; }
+  .tab { flex: none; padding: .7rem .65rem .75rem; }
+  .tab span { display: none; }
+  .panel { padding-block: 2rem; }
+  .js .panel { min-height: calc(100vh - 60px); }
+  .scale { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; }
+  .cards, .cards.two { grid-template-columns: minmax(0, 1fr); }
+  ol.path li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero h1, .hero .role { animation: rise .6s ease-out both; }
-  .hero .role { animation-delay: .08s; }
-  @keyframes rise { from { transform: translateY(8px); opacity: .4; } to { transform: none; opacity: 1; } }
+  .js .panel.in { animation: rise .35s ease-out both; }
+  @keyframes rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
+@media print { .tabs, .go { display: none; } .panel, .panel[hidden] { display: block; min-height: 0 !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <div><img class="photo" src="images/headshot.jpg" width="160" height="160" alt="Sly Cann"></div>
+    <img class="photo" src="images/headshot.jpg" width="190" height="190" alt="Sly Cann">
     <div>
       <h1>Sly Cann</h1>
       <p class="role">Engineering leader who makes <em>AI, platforms and compliance</em> work at scale.</p>
-      <p class="lede">I build the platforms, guardrails and teams that let engineers move fast and stay trustworthy. Ten years at Tableau and Salesforce, growing from systems engineer to senior manager, most recently leading Heroku's internal platform engineering. Before tech, the Washington State Legislature and regional education policy. Based in Seattle.</p>
       <div class="links">
+        <a class="email" href="mailto:slycann@gmail.com">slycann@gmail.com</a>
         <a href="https://www.linkedin.com/in/sylvestercann/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/slycann" target="_blank" rel="noopener">GitHub</a>
-        <a class="email" href="mailto:slycann@gmail.com">slycann@gmail.com</a>
-      </div>
-      <div class="open" aria-label="Open to">
-        <span class="label">Open to</span>
-        <span class="pill">Senior EM / Director</span>
-        <span class="pill">AI enablement</span>
-        <span class="pill">Developer platforms</span>
-        <span class="pill">GRC engineering</span>
       </div>
     </div>
   </header>
 
-  <section aria-labelledby="scale-h">
-    <div class="side"><span class="label">By the numbers</span></div>
-    <div>
-      <h2 id="scale-h">The systems I've run</h2>
-      <div class="scale">
-        <div><b>300</b><span>engineers moved onto AI-assisted development</span></div>
-        <div><b>+40%</b><span>productivity from AI-assisted development</span></div>
-        <div><b>6 to 15</b><span>engineers in 14 months, with 100% first-year retention</span></div>
-        <div><b>7,500</b><span>AWS accounts under one restructured management model</span></div>
-        <div><b>$3M+</b><span>annual engineering cost savings found and delivered</span></div>
-        <div><b>4</b><span>audit frameworks monitored continuously: SOC 2, PCI, ISO 27001, HIPAA</span></div>
+  <main>
+    <nav class="tabs bleed" aria-label="About Sly">
+      <div class="tablist">
+        <a class="tab" id="t-leader" href="#p-leader"><b>Leader</b><span>Tableau and Salesforce</span></a>
+        <a class="tab" id="t-builder" href="#p-builder"><b>Builder</b><span>AI native, hands-on</span></a>
+        <a class="tab" id="t-range" href="#p-range"><b>Range</b><span>Politics to platforms</span></a>
+        <a class="tab" id="t-roots" href="#p-roots"><b>Roots</b><span>Seattle born</span></a>
+        <a class="tab" id="t-ideas" href="#p-ideas"><b>Ideas</b><span>Managing and AI</span></a>
+        <a class="tab" id="t-off-the-clock" href="#p-off-the-clock"><b>Off the clock</b><span>Golf, Lego, cooking</span></a>
+        <a class="tab" id="t-next" href="#p-next"><b>What’s next</b><span>Senior EM or Director</span></a>
       </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="work-h">
-    <div class="side"><span class="label">Signature work</span></div>
-    <div>
-      <h2 id="work-h">What I've built</h2>
-      <div class="work">
-        <article>
-          <span class="label">Heroku · AI adoption</span>
-          <h3>Took a 300-person engineering org fully onto AI</h3>
-          <p>Reached 100% adoption of AI-assisted development with LLM agents, MCP servers and custom AI code review, raising productivity about 40%.</p>
-          <ul>
-            <li>Built four prototypes with Claude that became production tools used by about 75% of Heroku engineers.</li>
-            <li>Set direction for internal LLM platforms from 50+ PRDs, 30+ telemetry signals and research with 80+ engineers.</li>
-          </ul>
-        </article>
-        <article>
-          <span class="label">Heroku · Cloud platform</span>
-          <h3>Made a 7,500-account cloud estate faster and cheaper</h3>
-          <p>Ran source control for 7,200+ GitHub repositories and led the migration of 500+ internal components across 17 engineering teams.</p>
-          <ul>
-            <li>Cut AWS role and policy deployment time by 75%.</li>
-            <li>Found and delivered over $3M in annual savings; moved 300+ users onto secure AWS sign-in.</li>
-          </ul>
-        </article>
-        <article>
-          <span class="label">Heroku + Tableau · GRC</span>
-          <h3>Turned compliance into code</h3>
-          <p>Automated risk and compliance workflows fed by 40+ systems, cutting manual audit evidence collection by about 60%.</p>
-          <ul>
-            <li>Automated 40% of manual engineering workflows, saving 5,000+ developer hours a month.</li>
-            <li>Cut average PR cycle time from 3.1 to 1.4 days.</li>
-            <li>At Tableau, wrote policy as Terraform code for 80% of the observability codebase.</li>
-          </ul>
-        </article>
-        <article>
-          <span class="label">Tableau → Salesforce · Infrastructure</span>
-          <h3>Steered core infrastructure through an acquisition</h3>
-          <p>Owned every Tableau AWS account and the Puppet platform that ran the service, and led the first major Hyperforce migration onto Salesforce's Public Cloud Security Kernel.</p>
-          <ul>
-            <li>Moved 600+ Splunk machines from on-premises to Splunk Cloud, cutting maintenance overhead by 70%.</li>
-            <li>Briefed executives quarterly; hosted all-hands demos for 200+.</li>
-          </ul>
-        </article>
-        <article class="wide">
-          <span class="label">Everywhere · People</span>
-          <h3>Built teams that grow people</h3>
-          <p>Scaled Heroku's department from 6 to 15 engineers across two teams in 14 months, with 100% first-year retention and 75% faster hiring. Grew a mid-level engineer to Lead and a senior engineer to Architect in 18 months, and wrote a team operating system and blameless post-mortem practice that peer teams adopted.</p>
-        </article>
+    </nav>
+    <div class="panels bleed">
+    <section class="panel" id="p-leader" aria-labelledby="t-leader">
+      <h2>Ten years at Tableau and Salesforce</h2>
+      <p class="lead">From systems engineer to senior manager, most recently leading Heroku’s internal platform engineering.</p>
+      <div class="scale"><div><b>300</b><span>engineers moved onto AI</span></div><div><b>+40%</b><span>productivity with AI</span></div><div><b>6 to 15</b><span>engineers in 14 months</span></div><div><b>7,500</b><span>AWS accounts</span></div><div><b>$3M+</b><span>saved a year</span></div><div><b>4</b><span>audit frameworks, monitored continuously</span></div></div>
+      <div class="block">
+      <details><summary><div><h3>Built teams people stay on</h3><p>100% first-year retention while more than doubling the team.</p></div></summary><div class="more"><ul class="plain"><li>Grew Heroku’s department from 6 to 15 engineers across two teams, hiring 75% faster.</li><li>Grew a mid-level engineer to Lead and a senior engineer to Architect in 18 months.</li><li>Wrote a team operating system and blameless post-mortem practice that peer teams adopted.</li><li>Set DevOps standards for 35+ Tableau teams and served on Tableau’s DEI task force.</li></ul></div></details>
+      <details><summary><div><h3>Tamed 7,500 AWS accounts</h3><p>$3M+ saved a year. Role and policy deployment time cut 75%.</p></div></summary><div class="more"><ul class="plain"><li>Ran source control for 7,200+ GitHub repositories at Heroku.</li><li>Led the migration of 500+ internal components across 17 engineering teams.</li><li>Moved 300+ users onto secure AWS sign-in.</li></ul></div></details>
+      <details><summary><div><h3>Turned compliance into code</h3><p>60% less manual audit evidence work.</p></div></summary><div class="more"><ul class="plain"><li>Automated risk and compliance workflows fed by 40+ systems.</li><li>Monitored SOC 2, PCI, ISO 27001 and HIPAA continuously.</li><li>Automated 40% of manual engineering workflows, saving 5,000+ developer hours a month.</li><li>Cut average PR cycle time from 3.1 to 1.4 days.</li><li>At Tableau, wrote policy as Terraform code for 80% of the observability codebase.</li></ul></div></details>
+      <details><summary><div><h3>Steered infrastructure through an acquisition</h3><p>Tableau into Salesforce, every AWS account included.</p></div></summary><div class="more"><ul class="plain"><li>Led the first major Hyperforce migration onto Salesforce’s Public Cloud Security Kernel.</li><li>Owned every Tableau AWS account and the Puppet platform that ran the service.</li><li>Moved 600+ Splunk machines from on-premises to Splunk Cloud, cutting maintenance overhead by 70%.</li><li>Briefed executives quarterly and hosted all-hands demos for 200+.</li></ul></div></details>
       </div>
-    </div>
-  </section>
-
-  <section class="ask" aria-labelledby="ask-h">
-    <div class="side"><span class="label">What's next</span></div>
-    <div>
-      <h2 id="ask-h">What I'm looking for</h2>
-      <p>A Senior Engineering Manager or Director role in the Seattle area, ideally somewhere AI has to be adopted fast and governed well: regulated industries, health, fintech or infrastructure.</p>
-      <div class="grid">
-        <div><b>AI enablement</b><span>Getting a whole engineering org productive with AI, safely.</span></div>
-        <div><b>Developer platforms</b><span>Internal tools, CI/CD and cloud foundations engineers rely on.</span></div>
-        <div><b>GRC engineering</b><span>Compliance and risk as code, monitored continuously.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="thread-h">
-    <div class="side"><span class="label">The through-line</span></div>
-    <div>
-      <h2 id="thread-h">Complex systems, real rules, real people</h2>
-      <p class="thread">A legislature, a cloud estate of 7,500 AWS accounts, a SOC 2 audit, a public hospital build. My job has always been to make a complex system with real rules and real risk work for the people who depend on it, and to turn policy into practice, often literally into code.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="path-h">
-    <div class="side"><span class="label">The path</span></div>
-    <div>
-      <h2 id="path-h">How I got here</h2>
+      <a class="go" href="#p-builder">Next: Builder →</a>
+    </section>
+    <section class="panel" id="p-builder" aria-labelledby="t-builder">
+      <h2>AI native, and still hands-on</h2>
+      <p class="lead">I took a 300-person engineering org fully onto AI, and I build with it myself.</p>
+      <div class="scale"><div><b>100%</b><span>adoption of AI-assisted development</span></div><div><b>+40%</b><span>productivity</span></div><div><b>4</b><span>prototypes that became production tools</span></div></div>
+      <div class="block"><ul class="plain"><li>Rolled out LLM agents, MCP servers and custom AI code review at Heroku.</li><li>Built the four prototypes with Claude. About 75% of Heroku engineers used them.</li><li>Set LLM platform direction from 50+ PRDs, 30+ telemetry signals and research with 80+ engineers.</li></ul></div>
+      <div class="block"><h3>My own projects</h3>
+        <div class="cards">
+          <a class="card" href="https://github.com/slycann/teaching-typing" target="_blank" rel="noopener"><h3>Key Quest</h3><p>A story-driven typing game for kids.</p></a>
+          <a class="card" href="https://github.com/slycann/budget-app" target="_blank" rel="noopener"><h3>Shared budget</h3><p>A monthly budget that updates in real time.</p></a>
+          <a class="card" href="https://github.com/slycann/backgammon" target="_blank" rel="noopener"><h3>Backgammon</h3><p>You against the computer, in your browser.</p></a>
+        </div></div>
+      <a class="go" href="#p-range">Next: Range →</a>
+    </section>
+    <section class="panel" id="p-range" aria-labelledby="t-range">
+      <h2>Politics, policy, nonprofits, real estate, tech</h2>
+      <p class="lead">Different rooms, same job: make complex systems with real rules work for real people.</p>
       <ol class="path">
-        <li><span class="label">Numbers</span><div><div class="org">University of Washington · Cushman &amp; Wakefield</div><div class="what">B.S. in Applied Computational Mathematical Sciences, then commercial real estate valuation.</div></div></li>
-        <li><span class="label">Public life</span><div><div class="org">Washington State Legislature · Road Map Project</div><div class="what">Legislative aide to the late Senator Scott White, candidate for the state House, then policy director building bipartisan coalitions and the data pipeline behind the region's education results report.</div></div></li>
-        <li><span class="label">Operations</span><div><div class="org">Tableau</div><div class="what">Started in the Service Operations Center watching Tableau Cloud, Public and Server, then built the Incident Management and Engineering team and set DevOps standards for 35+ teams.</div></div></li>
-        <li><span class="label">Platforms</span><div><div class="org">Salesforce · Tableau and Heroku</div><div class="what">Led foundational infrastructure through the acquisition, then ran Heroku's internal platform engineering: two cross-continental teams of 15 across developer productivity, GRC and infrastructure.</div></div></li>
-        <li class="now"><span class="label">Now</span><div><div class="org">Mortenson</div><div class="what">Senior Project Manager on the Harborview Medical Center bond program: many public stakeholders, strict compliance, high stakes.</div></div></li>
+        <li><h3>Real estate</h3><p><b>Cushman &amp; Wakefield.</b> Valued commercial property in capital markets.</p></li>
+        <li><h3>Politics</h3><p><b>Washington State Legislature.</b> Legislative aide to the late Senator Scott White, then candidate for the state House.</p></li>
+        <li><h3>Nonprofit policy</h3><p><b>Road Map Project.</b> Policy director. Built bipartisan coalitions and the data pipeline behind the region’s education results report.</p></li>
+        <li><h3>Tech</h3><p><b>Tableau, Salesforce, Heroku.</b> From the operations center to leading internal platform engineering.</p></li>
+        <li><h3>Now</h3><p><b>Mortenson.</b> Senior Project Manager on the Harborview Medical Center bond program.</p></li>
       </ol>
+      <a class="go" href="#p-roots">Next: Roots →</a>
+    </section>
+    <section class="panel" id="p-roots" aria-labelledby="t-roots">
+      <h2>Born in Seattle. Raised in Kent. Rooted in the Central District.</h2>
+      <p class="lead">My family is from the Central District, and I stayed close for college at the University of Washington.</p>
+      <div class="block"><h3>Giving back here</h3>
+        <ul class="plain"><li>Trustee, UW Alumni Association</li><li>Board member, Central Area Motivation Program (now Byrd Barr Place)</li><li>Board member, King County Conservation Board</li></ul></div>
+      <a class="go" href="#p-ideas">Next: Ideas →</a>
+    </section>
+    <section class="panel" id="p-ideas" aria-labelledby="t-ideas">
+      <h2>I’m writing about two things</h2>
+      <div class="cards two">
+        <div class="card"><h3>The theory of managing</h3><p>How to lead people well.</p></div>
+        <div class="card"><h3>The AI native shift</h3><p>What changes when a whole team works with AI.</p></div>
+      </div>
+      <p class="lead">First pieces are in the works. Want to compare notes? <a href="mailto:slycann@gmail.com">Email me.</a></p>
+      <a class="go" href="#p-off-the-clock">Next: Off the clock →</a>
+    </section>
+    <section class="panel" id="p-off-the-clock" aria-labelledby="t-off-the-clock">
+      <h2>Away from the keyboard</h2>
+      <ul class="big"><li>Golf</li><li>Lego</li><li>Biking</li><li>Travel</li><li>Cooking</li></ul>
+      <a class="go" href="#p-next">What’s next →</a>
+    </section>
+    <section class="panel" id="p-next" aria-labelledby="t-next">
+      <h2>Senior EM or Director, in Seattle</h2>
+      <p class="lead">I want to work where AI has to be adopted fast and governed well, like health, fintech or infrastructure.</p>
+      <div class="pills"><span class="pill">AI enablement</span><span class="pill">Developer platforms</span><span class="pill">GRC engineering</span></div>
+      <a class="button" href="mailto:slycann@gmail.com">Let’s talk</a>
+    </section>
     </div>
-  </section>
-
-  <section class="lead" aria-labelledby="lead-h">
-    <div class="side"><span class="label">How I lead</span></div>
-    <div>
-      <h2 id="lead-h">Clear goals, written norms, room to grow</h2>
-      <p>I coach each engineer to own work from requirements to production, and I widen scope as they're ready. I write things down: a team operating system, blameless post-mortems, standards other teams can adopt.</p>
-      <p>I'm comfortable in the room with executives, auditors and legislators, and I translate between them and the engineers doing the work.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="civic-h">
-    <div class="side"><span class="label">Community</span></div>
-    <div>
-      <h2 id="civic-h">Service</h2>
-      <p style="max-width:62ch;margin:0">UW Alumni Association trustee. Board service with Central Area Motivation Program (now Byrd Barr Place) and the King County Conservation Board. Served on Tableau's DEI task force.</p>
-    </div>
-  </section>
-
-  <footer>
-    <h2>Let's talk.</h2>
-    <div class="links" style="margin:0">
-      <a href="https://www.linkedin.com/in/sylvestercann/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/slycann" target="_blank" rel="noopener">GitHub</a>
-      <a class="email" href="mailto:slycann@gmail.com">slycann@gmail.com</a>
-    </div>
-  </footer>
+  </main>
 </div>
+<script>
+(function () {
+  var root = document.documentElement, bar = document.querySelector('.tabs'), list = document.querySelector('.tablist');
+  var tabs = Array.from(list.children), panels = Array.from(document.querySelectorAll('.panel'));
+  var keys = panels.map(function (p) { return p.id.slice(2); });
+  root.classList.add('js');
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', 'About Sly');
+  tabs.forEach(function (t, i) { t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', panels[i].id); });
+  panels.forEach(function (p) { p.setAttribute('role', 'tabpanel'); p.tabIndex = -1; });
+
+  function show(i, animate) {
+    tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+    panels.forEach(function (p, n) { p.hidden = n !== i; p.classList.toggle('in', animate && n === i); });
+    var t = tabs[i];
+    list.scrollLeft = t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2;
+    // If the reader had scrolled into the old panel, start the new one at its top.
+    var top = bar.parentNode.getBoundingClientRect().top + scrollY;
+    if (scrollY > top) scrollTo(0, top);
+  }
+  function pick(i) { if (location.hash !== '#' + keys[i]) history.pushState(null, '', '#' + keys[i]); show(i, true); }
+  function fromHash(animate) { show(Math.max(0, keys.indexOf(location.hash.replace(/^#(p-)?/, ''))), animate); }
+
+  tabs.forEach(function (t, i) { t.addEventListener('click', function (e) { e.preventDefault(); pick(i); }); });
+  document.querySelectorAll('.go').forEach(function (a, i) {
+    a.addEventListener('click', function (e) { e.preventDefault(); pick(i + 1); panels[i + 1].focus({ preventScroll: true }); });
+  });
+  list.addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement), n = tabs.length;
+    var to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (i < 0 || to === undefined) return;
+    e.preventDefault(); pick(to); tabs[to].focus({ preventScroll: true });
+  });
+  addEventListener('popstate', function () { fromHash(true); });
+  addEventListener('beforeprint', function () { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); });
+  fromHash(false);
+})();
+</script>
 </body>
 </html>
