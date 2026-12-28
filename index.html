@@ -59,6 +59,7 @@ header.hero { padding-block: 3rem 2.25rem; display: grid; grid-template-columns:
 .photo { display: block; width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); background: var(--surface); }
 .hero h1 { font-size: clamp(2.8rem, 7vw, 4.8rem); line-height: .95; font-weight: 700; letter-spacing: -.02em; }
 .hero .role { font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 2.7vw, 1.8rem); line-height: 1.2; margin: .9rem 0 0; text-wrap: balance; }
+.hero .sub { margin: .6rem 0 0; }
 .hero .role em { font-style: normal; color: var(--accent); }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.1rem; font-size: 16px; }
 .links .email { font-family: var(--mono); font-size: 15px; }
@@ -114,9 +115,9 @@ ol.path li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: .2
 ol.path p { margin: 0; max-width: 60ch; }
 ol.path p b { font-weight: 600; }
 
-ul.big { list-style: none; margin: 2.25rem 0 0; padding: 0; }
-ul.big li { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.08; letter-spacing: -.02em; }
-ul.big li:nth-child(odd) { color: var(--accent); }
+.panel h2.huge { font-size: clamp(2.6rem, 8vw, 5rem); max-width: none; }
+.huge span { display: block; }
+.huge span:nth-child(odd) { color: var(--accent); }
 
 .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
 .pill { padding: 5px 14px; border-radius: 999px; background: var(--bg); border: 1px solid var(--rule); }
@@ -152,7 +153,8 @@ ul.big li:nth-child(odd) { color: var(--accent); }
     <img class="photo" src="images/headshot.jpg" width="190" height="190" alt="Sly Cann">
     <div>
       <h1>Sly Cann</h1>
-      <p class="role">Engineering leader who makes <em>AI, platforms and compliance</em> work at scale.</p>
+      <p class="role">I make <em>complicated systems</em> work for people.</p>
+      <p class="sub">Engineering leader in AI, platforms and compliance. Seattle.</p>
       <div class="links">
         <a class="email" href="mailto:slycann@gmail.com">slycann@gmail.com</a>
         <a href="https://www.linkedin.com/in/sylvestercann/" target="_blank" rel="noopener">LinkedIn</a>
@@ -175,11 +177,11 @@ ul.big li:nth-child(odd) { color: var(--accent); }
     </nav>
     <div class="panels bleed">
     <section class="panel" id="p-leader" aria-labelledby="t-leader">
-      <h2>Ten years at Tableau and Salesforce</h2>
-      <p class="lead">From systems engineer to senior manager, most recently leading Heroku’s internal platform engineering.</p>
+      <h2>I build teams people stay on.</h2>
+      <p class="lead">At Heroku, 6 engineers became 15 in 14 months. Everyone stayed through their first year.</p>
       <div class="scale"><div><b>300</b><span>engineers moved onto AI</span></div><div><b>+40%</b><span>productivity with AI</span></div><div><b>6 to 15</b><span>engineers in 14 months</span></div><div><b>7,500</b><span>AWS accounts</span></div><div><b>$3M+</b><span>saved a year</span></div><div><b>4</b><span>audit frameworks, monitored continuously</span></div></div>
       <div class="block">
-      <details><summary><div><h3>Built teams people stay on</h3><p>100% first-year retention while more than doubling the team.</p></div></summary><div class="more"><ul class="plain"><li>Grew Heroku’s department from 6 to 15 engineers across two teams, hiring 75% faster.</li><li>Grew a mid-level engineer to Lead and a senior engineer to Architect in 18 months.</li><li>Wrote a team operating system and blameless post-mortem practice that peer teams adopted.</li><li>Set DevOps standards for 35+ Tableau teams and served on Tableau’s DEI task force.</li></ul></div></details>
+      <details><summary><div><h3>Grew the team, and the people on it</h3><p>Ten years at Tableau and Salesforce, from systems engineer to senior manager.</p></div></summary><div class="more"><ul class="plain"><li>Grew Heroku’s department from 6 to 15 engineers across two teams, hiring 75% faster.</li><li>Grew a mid-level engineer to Lead and a senior engineer to Architect in 18 months.</li><li>Wrote a team operating system and blameless post-mortem practice that peer teams adopted.</li><li>Set DevOps standards for 35+ Tableau teams and served on Tableau’s DEI task force.</li></ul></div></details>
       <details><summary><div><h3>Tamed 7,500 AWS accounts</h3><p>$3M+ saved a year. Role and policy deployment time cut 75%.</p></div></summary><div class="more"><ul class="plain"><li>Ran source control for 7,200+ GitHub repositories at Heroku.</li><li>Led the migration of 500+ internal components across 17 engineering teams.</li><li>Moved 300+ users onto secure AWS sign-in.</li></ul></div></details>
       <details><summary><div><h3>Turned compliance into code</h3><p>60% less manual audit evidence work.</p></div></summary><div class="more"><ul class="plain"><li>Automated risk and compliance workflows fed by 40+ systems.</li><li>Monitored SOC 2, PCI, ISO 27001 and HIPAA continuously.</li><li>Automated 40% of manual engineering workflows, saving 5,000+ developer hours a month.</li><li>Cut average PR cycle time from 3.1 to 1.4 days.</li><li>At Tableau, wrote policy as Terraform code for 80% of the observability codebase.</li></ul></div></details>
       <details><summary><div><h3>Steered infrastructure through an acquisition</h3><p>Tableau into Salesforce, every AWS account included.</p></div></summary><div class="more"><ul class="plain"><li>Led the first major Hyperforce migration onto Salesforce’s Public Cloud Security Kernel.</li><li>Owned every Tableau AWS account and the Puppet platform that ran the service.</li><li>Moved 600+ Splunk machines from on-premises to Splunk Cloud, cutting maintenance overhead by 70%.</li><li>Briefed executives quarterly and hosted all-hands demos for 200+.</li></ul></div></details>
@@ -187,8 +189,8 @@ ul.big li:nth-child(odd) { color: var(--accent); }
       <a class="go" href="#p-builder">Next: Builder →</a>
     </section>
     <section class="panel" id="p-builder" aria-labelledby="t-builder">
-      <h2>AI native, and still hands-on</h2>
-      <p class="lead">I took a 300-person engineering org fully onto AI, and I build with it myself.</p>
+      <h2>I build with AI, too.</h2>
+      <p class="lead">I helped 300 engineers adopt it. Four of my own prototypes became production tools.</p>
       <div class="scale"><div><b>100%</b><span>adoption of AI-assisted development</span></div><div><b>+40%</b><span>productivity</span></div><div><b>4</b><span>prototypes that became production tools</span></div></div>
       <div class="block"><ul class="plain"><li>Rolled out LLM agents, MCP servers and custom AI code review at Heroku.</li><li>Built the four prototypes with Claude. About 75% of Heroku engineers used them.</li><li>Set LLM platform direction from 50+ PRDs, 30+ telemetry signals and research with 80+ engineers.</li></ul></div>
       <div class="block"><h3>My own projects</h3>
@@ -200,8 +202,8 @@ ul.big li:nth-child(odd) { color: var(--accent); }
       <a class="go" href="#p-range">Next: Range →</a>
     </section>
     <section class="panel" id="p-range" aria-labelledby="t-range">
-      <h2>Politics, policy, nonprofits, real estate, tech</h2>
-      <p class="lead">Different rooms, same job: make complex systems with real rules work for real people.</p>
+      <h2>I’ve valued buildings, worked for a state senator and run for office.</h2>
+      <p class="lead">Then I went into tech. Same job: complex systems, real rules, real people.</p>
       <ol class="path">
         <li><h3>Real estate</h3><p><b>Cushman &amp; Wakefield.</b> Valued commercial property in capital markets.</p></li>
         <li><h3>Politics</h3><p><b>Washington State Legislature.</b> Legislative aide to the late Senator Scott White, then candidate for the state House.</p></li>
@@ -212,14 +214,15 @@ ul.big li:nth-child(odd) { color: var(--accent); }
       <a class="go" href="#p-roots">Next: Roots →</a>
     </section>
     <section class="panel" id="p-roots" aria-labelledby="t-roots">
-      <h2>Born in Seattle. Raised in Kent. Rooted in the Central District.</h2>
-      <p class="lead">My family is from the Central District, and I stayed close for college at the University of Washington.</p>
+      <h2>Seattle born. Kent raised. Central District family.</h2>
+      <p class="lead">UW for college. Still here.</p>
       <div class="block"><h3>Giving back here</h3>
         <ul class="plain"><li>Trustee, UW Alumni Association</li><li>Board member, Central Area Motivation Program (now Byrd Barr Place)</li><li>Board member, King County Conservation Board</li></ul></div>
       <a class="go" href="#p-ideas">Next: Ideas →</a>
     </section>
     <section class="panel" id="p-ideas" aria-labelledby="t-ideas">
-      <h2>I’m writing about two things</h2>
+      <h2>What does a manager do when everyone has AI?</h2>
+      <p class="lead">I’m writing about that.</p>
       <div class="cards two">
         <div class="card"><h3>The theory of managing</h3><p>How to lead people well.</p></div>
         <div class="card"><h3>The AI native shift</h3><p>What changes when a whole team works with AI.</p></div>
@@ -228,13 +231,12 @@ ul.big li:nth-child(odd) { color: var(--accent); }
       <a class="go" href="#p-off-the-clock">Next: Off the clock →</a>
     </section>
     <section class="panel" id="p-off-the-clock" aria-labelledby="t-off-the-clock">
-      <h2>Away from the keyboard</h2>
-      <ul class="big"><li>Golf</li><li>Lego</li><li>Biking</li><li>Travel</li><li>Cooking</li></ul>
+      <h2 class="huge"><span>Golf. </span><span>Lego. </span><span>Bikes. </span><span>Travel. </span><span>Dinner.</span></h2>
       <a class="go" href="#p-next">What’s next →</a>
     </section>
     <section class="panel" id="p-next" aria-labelledby="t-next">
-      <h2>Senior EM or Director, in Seattle</h2>
-      <p class="lead">I want to work where AI has to be adopted fast and governed well, like health, fintech or infrastructure.</p>
+      <h2>Give me a hard problem with real rules.</h2>
+      <p class="lead"><b>Senior EM or Director, in Seattle.</b> I want to work where AI has to be adopted fast and governed well, like health, fintech or infrastructure.</p>
       <div class="pills"><span class="pill">AI enablement</span><span class="pill">Developer platforms</span><span class="pill">GRC engineering</span></div>
       <a class="button" href="mailto:slycann@gmail.com">Let’s talk</a>
     </section>

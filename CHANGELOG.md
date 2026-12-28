@@ -6,6 +6,9 @@ Whole numbers such as v2.0 are live. Versions ending in -dev.N are on the dev si
 
 <!-- new entries go here -->
 
+## v2.0-dev.2 · 2026-12-27 · dev
+New first-person draft wording on all seven points and the top of the page
+
 ## v2.0-dev.1 · 2026-12-21 · dev
 New layout: seven points under the name, each opening its details below. Shorter wording. Added Builder, Roots, Ideas, Off the clock and What's next.
 
