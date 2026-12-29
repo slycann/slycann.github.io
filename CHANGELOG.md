@@ -6,6 +6,9 @@ Whole numbers such as v2.0 are live. Versions ending in -dev.N are on the dev si
 
 <!-- new entries go here -->
 
+## v2.0 · 2026-12-28 · live
+Released from v2.0-dev.3.
+
 ## v2.0-dev.3 · 2026-12-28 · dev
 Details rewritten in the same first-person voice; new link preview image
 
